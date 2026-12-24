@@ -1,9 +1,11 @@
 from flask import Flask
-from os import path
+import os
+import secrets
 from flask_mysqldb import MySQL
 
 app = Flask(__name__)
-app.config['SECRET_KEY'] = 'Vida querida'
+# Sem SECRET_KEY no ambiente, usa uma chave aleatória (as sessões expiram ao reiniciar)
+app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY') or secrets.token_hex(32)
 mysql = MySQL(app)
 
 from website.controllers.complaints import complaints

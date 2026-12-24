@@ -191,6 +191,10 @@ def get_profile(id):
 
     if request.method == 'POST':
         role = request.form.get('role')
+        if session['user_permission'] != "admin" or role not in ("admin", "user"):
+            flash('Sem permissão para alterar o papel desse usuário.', category='error')
+            return redirect(url_for('profiles.get_profile', id=id))
+
         updated_profile = User(user_id=profile.user_id, user_email=profile.user_email, password=profile.password, full_name=profile.full_name, role=role, created_at=profile.created_at, profile_picture=profile.profile_picture)
         UserDAO().update(cursor, updated_profile)
         mysql.connection.commit()

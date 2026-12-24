@@ -34,6 +34,10 @@ def delete_screenshot():
     uploadId = data['uploadId']
 
     cursor = mysql.connection.cursor()
+    cursor.execute("SELECT 1 FROM Screenshot WHERE pic_id = %s AND user_id = %s", (uploadId, session['user_id']))
+    if not cursor.fetchone():
+        return jsonify({'error': 'Sem permissão.'}), 403
+
     ImageDAO().delete(cursor, uploadId)
     mysql.connection.commit()
 
@@ -43,6 +47,7 @@ def delete_screenshot():
 
 @images.route('/delete-upload', methods=['POST'])
 @is_authenticated
+@has_permission('admin')
 def delete_upload():
     data = json.loads(request.data)
     uploadId = data['uploadId']

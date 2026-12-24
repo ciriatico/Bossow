@@ -13,8 +13,8 @@ from website.models.screenshot_dao import Screenshot, ScreenshotDAO
 
 library = Blueprint('library', __name__)
 
-@is_authenticated
 @library.route('/add-to-library', methods=['POST'])
+@is_authenticated
 def add_to_library():
     data = json.loads(request.data)
     gameId = data['gameId']
@@ -35,16 +35,16 @@ def add_to_library():
     
     return jsonify({})
 
-@is_authenticated
 @library.route('/library')
+@is_authenticated
 def get_library():
     cursor = mysql.connection.cursor()
     full_library_games = FullLibraryDAO().find_by_user_id(cursor, session['user_id'])
 
     return render_template("library.html", session=session, games=full_library_games)
 
-@is_authenticated
 @library.route('/library/<int:id>', methods=['GET', 'POST'], strict_slashes=False)
+@is_authenticated
 def get_game_in_library(id):
     cursor = mysql.connection.cursor()
     library_game = LibraryDAO().filter_by_user_id_game_id(cursor, user_id=session['user_id'], game_id=id)
@@ -71,8 +71,8 @@ def get_game_in_library(id):
 
     return render_template("library_game.html", session=session, library_game=library_game, game=game, screenshots=screenshots)
 
-@is_authenticated
 @library.route('/library/<int:id>/delete')
+@is_authenticated
 def delete_from_library(id):
     cursor = mysql.connection.cursor()
     LibraryDAO().delete(cursor, session['user_id'], id)
@@ -82,8 +82,8 @@ def delete_from_library(id):
 
     return redirect(url_for('library.get_library'))
 
-@is_authenticated
 @library.route('/library/<int:id>/update', methods=['GET', 'POST'])
+@is_authenticated
 def update_library(id):
     cursor = mysql.connection.cursor()
     game = GameDAO().find_by_id(cursor, id)

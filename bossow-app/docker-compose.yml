@@ -1,38 +1,30 @@
-version: '3'
 services:
   bossow-app:
-    container_name: bossow
     build: .
     ports:
-      - "5001:5000"
+      - "127.0.0.1:5001:5000"
     environment:
       MYSQL_HOST: mysql
       MYSQL_USER: root
-      MYSQL_PASSWORD: senhabossow
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-senhabossow}
       MYSQL_DB: bossow
+      SECRET_KEY: ${SECRET_KEY:-}
     depends_on:
-      - mysql
-    volumes:
-      - .:/app
-    networks:
-      - flask-mysql
+      mysql:
+        condition: service_healthy
 
   mysql:
-    container_name: bossow_db
-    image: mysql:8.0
+    build:
+      context: .
+      dockerfile: db/Dockerfile
     environment:
-      MYSQL_ROOT_PASSWORD: senhabossow
+      MYSQL_ROOT_PASSWORD: ${MYSQL_PASSWORD:-senhabossow}
       MYSQL_DATABASE: bossow
       LANG: C.UTF-8
-    command: --secure-file-priv='/var/lib/mysql-files'
-    ports:
-      - "3306:3306"
-    networks:
-      - flask-mysql
-    volumes:
-      - ./db:/docker-entrypoint-initdb.d/:ro
-      - ./images:/var/lib/mysql-files
-
-networks:
-  flask-mysql:
-    driver: bridge
+    command: --secure-file-priv=/var/lib/mysql-files
+    healthcheck:
+      # Via TCP: só responde depois que os scripts de inicialização terminam
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 40

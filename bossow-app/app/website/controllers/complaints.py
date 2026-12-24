@@ -9,8 +9,8 @@ from website.models.full_complaint_dao import FullComplaintDAO
 
 complaints = Blueprint('complaints', __name__)
 
-@is_authenticated
 @complaints.route('/games/<int:id>/add-complaint', methods=['GET', 'POST'])
+@is_authenticated
 def add_complaint(id):
     if request.method == 'POST':
         game_id = id
@@ -56,8 +56,8 @@ def delete_complaint():
     
     return jsonify({})
 
-@is_authenticated
 @complaints.route('/complaints/<int:id>/update', methods=['GET', 'POST'])
+@is_authenticated
 def update_complaint(id):
     cursor = mysql.connection.cursor()
     complaint = ComplaintDAO().find_by_id(cursor, id)
