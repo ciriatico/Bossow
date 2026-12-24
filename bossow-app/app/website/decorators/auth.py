@@ -17,7 +17,7 @@ def has_permission(permission):
         def wrapper(*args, **kwargs):
             if session['user_permission'] != permission:
                 flash('Sem permissão de acesso!') 
-                return redirect(url_for('index'))
+                return redirect(url_for('views.home'))
 
             return f(*args, **kwargs)
         return wrapper

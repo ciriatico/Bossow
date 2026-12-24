@@ -25,8 +25,8 @@ def get_games():
     games = GameDAO().get_all_sorted(cursor, 'release_date')
     return render_template("games.html", games=games, session=session)
 
-@is_authenticated
 @games.route('/add-game', methods=['GET', 'POST'])
+@is_authenticated
 def add_game():
     cursor = mysql.connection.cursor()
     developers = DeveloperDAO().get_all(cursor)

@@ -3,13 +3,19 @@ Projeto final da disciplina de Bancos de Dados, ofertada na Universidade de Bras
 
 ## Executando o projeto
 
-O site foi feito utilizando Flask. Para executá-lo, basta dar build no docker-compose. A aplicação em Flask e o banco MySQL já estão configurados como contêineres. A imagem MySQL foi customizada para já ser inicializada com alguns dados básicos.
+Requer apenas [Docker](https://docs.docker.com/get-docker/).
 
 ```bash
-docker compose up
+git clone https://github.com/ciriatico/Bossow.git
+cd Bossow/bossow-app
+docker compose up --build
 ```
 
-O site poderá ser acessado através da URL: `http://localhost:5001/`.
+Acesse `http://localhost:5001/`. O banco MySQL já é criado com jogos, imagens e usuários de teste, então a primeira execução leva alguns minutos.
+
+Para apagar tudo e recomeçar do zero: `docker compose down -v`.
+
+> Projeto didático: as senhas são guardadas em texto puro no banco. Não use senhas reais nem publique na internet.
 
 ## Interface com usuário
 
@@ -46,3 +52,12 @@ Senha: admin123
 E-mail: luigi_fantasma@bossow.com
 Senha: teste123
 ```
+
+---
+
+> **Sobre esta versão:** o projeto original foi feito sem IA. Em 24/12/2026, o repositório foi revitalizado com auxílio de IA (Claude). [Ver a versão original](https://github.com/ciriatico/Bossow/tree/v1.0.0).
+>
+> O que a IA fez:
+> - Deixou a execução mais confiável com Docker: o site espera o banco ficar pronto.
+> - Corrigiu falhas de permissão: qualquer usuário podia virar administrador, e algumas páginas não exigiam login.
+> - Tirou a chave de sessão do código.

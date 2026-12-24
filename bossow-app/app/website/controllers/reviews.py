@@ -11,8 +11,8 @@ from website.models.full_review_dao import FullReviewDAO
 
 reviews = Blueprint('reviews', __name__)
 
-@is_authenticated
 @reviews.route('/delete-review', methods=['POST'])
+@is_authenticated
 def delete_review():
     data = json.loads(request.data)
     reviewId = data['reviewId']
@@ -31,8 +31,8 @@ def delete_review():
     
     return jsonify({})
 
-@is_authenticated
 @reviews.route('/reviews/<int:id>/update', methods=['GET', 'POST'])
+@is_authenticated
 def update_review(id):
     cursor = mysql.connection.cursor()
     review = ReviewDAO().find_by_id(cursor, id)
